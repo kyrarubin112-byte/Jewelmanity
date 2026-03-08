@@ -1,0 +1,628 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+    --gold: #dfc16d;
+    --gold-light: #f4e1a6;
+    --gold-dark: #b8860b;
+    --black: #121212;
+    --black-soft: #1e1e1e;
+    --white: #f8f8f8;
+    --ruby: #9b111e;
+    --ruby-light: #c41e3a;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+    
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* --- Navigation --- */
+nav {
+    padding: var(--spacing-md) 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(223, 193, 109, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-sm) var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    text-align: center;
+}
+
+.shop-label {
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 0.1rem;
+    font-weight: 600;
+}
+
+.logo {
+    font-size: 2.22rem;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    border-top: 1px solid rgba(223, 193, 109, 0.15);
+    padding-top: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+.nav-links a {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    opacity: 0.7;
+    position: relative;
+    padding: 0 0.5rem;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+    opacity: 1;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 50%;
+    background: var(--gold);
+    transition: var(--transition-fast);
+}
+
+.nav-links a:hover::after {
+    width: 80%;
+    left: 10%;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1515562141207-7a88fb0ce33e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Placeholder until real image generation */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: var(--spacing-md);
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-bottom: var(--spacing-sm);
+    background: linear-gradient(45deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s infinite linear;
+}
+
+@keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.hero p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+}
+
+/* --- Section Styling --- */
+section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-title h2 {
+    font-size: 3rem;
+    color: var(--gold);
+    display: inline-block;
+    position: relative;
+    padding-bottom: var(--spacing-sm);
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* --- Product Grid --- */
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.product-card {
+    flex: 1;
+    max-width: 250px;
+    background: transparent;
+    transition: var(--transition-slow);
+    position: relative;
+    cursor: pointer;
+}
+
+.product-image {
+    aspect-ratio: 1;
+    background-color: #0c0c0c;
+    overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: var(--transition-slow);
+    filter: grayscale(20%);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.02);
+    filter: grayscale(0%);
+}
+
+.product-info {
+    text-align: center;
+}
+
+.product-name {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    font-family: var(--font-body);
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: var(--transition-fast);
+    padding: var(--spacing-sm);
+    text-align: center;
+    z-index: 5;
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.product-overlay p {
+    font-size: 0.8rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.btn-view {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+    background: transparent;
+}
+
+.btn-view:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+/* --- What Our Clients Say --- */
+.reviews-section {
+    background: var(--black);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+}
+
+.accent-header {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.main-header {
+    font-size: 2.5rem;
+    color: var(--white);
+    margin-bottom: var(--spacing-lg);
+    font-family: 'Playfair Display', serif;
+}
+
+.rating-summary {
+    margin-bottom: var(--spacing-xl);
+}
+
+.rating-summary .stars {
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.rating-summary .text {
+    color: var(--gold-light);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjusted for responsiveness */
+    gap: var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.review-card {
+    background: var(--black-soft);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: left;
+    border: 1px solid rgba(223, 193, 109, 0.05);
+    transition: var(--transition-slow);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black);
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+}
+
+.user-info h4 {
+    color: var(--white);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.user-info span {
+    color: var(--gold-light);
+    font-size: 0.8rem;
+}
+
+.review-stars {
+    color: var(--gold);
+    margin: var(--spacing-sm) 0;
+    font-size: 0.9rem;
+}
+
+.review-text {
+    color: var(--white-muted);
+    line-height: 1.6;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+/* --- Footer --- */
+footer {
+    padding: var(--spacing-lg) 0;
+    border-top: 1px solid rgba(223, 193, 109, 0.1);
+    text-align: center;
+    background: var(--black-soft);
+}
+
+footer .logo {
+    margin-bottom: var(--spacing-md);
+    display: inline-block;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.social-links a:hover {
+    color: var(--gold);
+}
+
+/* Animations */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-slow);
+}
+
+[data-animate].visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Instagram Phone Showcase --- */
+.instagram-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    margin-top: var(--spacing-lg);
+}
+
+.phone-container {
+    perspective: 1000px;
+}
+
+.phone-frame {
+    width: 300px;
+    height: 600px;
+    background: #000;
+    border: 12px solid #222;
+    border-radius: 40px;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.5), 0 0 0 1px var(--gold-dark);
+    position: relative;
+    overflow: hidden;
+    transform: rotateY(-5deg) rotateX(5deg);
+    transition: var(--transition-slow);
+}
+
+.phone-frame:hover {
+    transform: rotateY(0deg) rotateX(0deg);
+}
+
+.phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 30px;
+    background: #000;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    z-index: 10;
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.instagram-header {
+    height: 50px;
+    background: #fff;
+    border-bottom: 1px solid #efefef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #262626;
+    flex-shrink: 0;
+    padding-top: 15px;
+}
+
+.instagram-feed {
+    flex: 1;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    background: #fff;
+    -ms-overflow-style: none;
+}
+
+.instagram-feed::-webkit-scrollbar {
+    display: none;
+}
+
+.ig-post {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #efefef;
+}
+
+.ig-post-header {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ig-avatar {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    padding: 1px;
+}
+
+#instagram h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.follow-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: var(--spacing-lg);
+    font-style: italic;
+    letter-spacing: 0.1em;
+}
+
+.ig-avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #eee;
+    border: 1px solid #fff;
+}
+
+.ig-username {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #262626;
+}
+
+.ig-post-image {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #f0f0f0;
+}
+
+.ig-post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ig-post-actions {
+    padding: 10px;
+    display: flex;
+    gap: 12px;
+}
+
+.ig-post-actions span {
+    font-size: 1rem;
+    color: #262626;
+}
+
+.instagram-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.instagram-text h3 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: var(--spacing-sm);
+}
+
+.instagram-text p {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--white);
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    .instagram-showcase {
+        flex-direction: column;
+        text-align: center;
+    }
+    .instagram-text {
+        order: -1;
+    }
+}
